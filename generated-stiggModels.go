@@ -1507,8 +1507,16 @@ type ClearCustomerPersistentCacheInput struct {
 	ResourceID *string `json:"resourceId,omitempty"`
 }
 
-// A single direct credit consumption from a wallet
-type ConsumeCreditInput struct {
+// Input for consuming credits directly from wallets asynchronously
+type ConsumeCreditsAsyncInput struct {
+	// The credit consumptions to report (up to 1000)
+	Consumptions []*ConsumeCreditsAsyncItemInput `json:"consumptions"`
+	// The unique identifier for the environment
+	EnvironmentID *string `json:"environmentId,omitempty"`
+}
+
+// A single direct credit consumption in an asynchronous batch
+type ConsumeCreditsAsyncItemInput struct {
 	// The amount of credits to consume
 	Amount float64 `json:"amount"`
 	// Optional timestamp the consumption is attributed to
@@ -1525,14 +1533,6 @@ type ConsumeCreditInput struct {
 	IdempotencyKey string `json:"idempotencyKey"`
 	// Optional resource (refId) the consumption is attributed to
 	ResourceID *string `json:"resourceId,omitempty"`
-}
-
-// Input for consuming credits directly from wallets asynchronously
-type ConsumeCreditsAsyncInput struct {
-	// The credit consumptions to report (up to 1000)
-	Consumptions []*ConsumeCreditInput `json:"consumptions"`
-	// The unique identifier for the environment
-	EnvironmentID *string `json:"environmentId,omitempty"`
 }
 
 // A billing contract that belongs to a customer, resolved live from the connected billing provider.
