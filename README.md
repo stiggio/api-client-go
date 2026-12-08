@@ -39,6 +39,19 @@ client := stigg.NewStiggClient(apiKey, stigg.ClientConfig{
 
 `ApiUrl` is a plain `string` rather than the old `*string`; leave it empty for the default endpoint.
 
+## Idempotency keys
+
+Pass `WithIdempotencyKey` to send an `Idempotency-Key` header with a call. On operations the API marks as idempotent, a repeat of the same call with the same key and the same input returns the first result instead of running the write again. Other operations ignore the header and run again on every call. The key goes out unchanged on every transport retry.
+
+The key is 1 to 255 printable ASCII characters, with no spaces. The API rejects an invalid key.
+
+```go
+// before
+res, err := client.GrantCredits(ctx, input)
+// after
+res, err := client.GrantCredits(ctx, input, stigg.WithIdempotencyKey("grant-customer-42-order-7781"))
+```
+
 ## Edge API routing
 
 The following read operations are served from the [Edge API](https://docs.stigg.io/api-and-sdks/integration/graphql/edge-api-rate-limits) (`https://edge.api.stigg.io`) instead of the GraphQL API, which is significantly faster for cacheable reads:
